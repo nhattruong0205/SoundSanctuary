@@ -1,0 +1,11 @@
+{
+  "params": 3129504,
+  "fp32_mb": 13.656976,
+  "int8_mb": 4.382574,
+  "cos_torch_vs_fp32": 1.0,
+  "cos_fp32_vs_int8": 0.9480018019676208,
+  "soundscape_max_abs_diff": 0.8540628552436829,
+  "latency_ms_fp32_1thread": 5.693197149957996,
+  "latency_ms_int8_1thread": 5.257462900044629,
+  "latency_ms_int8_4threads": 2.2529410998686217
+}

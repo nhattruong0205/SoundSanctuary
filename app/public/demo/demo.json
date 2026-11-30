@@ -1,0 +1,60 @@
+{
+  "identify": [
+    {
+      "file": "novel_amerob.wav",
+      "title": "Mystery bird (American Robin)",
+      "credit": "XC624425 by Thomas Magarian, xeno-canto.org, CC BY-NC-SA/4.0",
+      "note": "Not in the built-in library: should come back 'unknown'. Document it, then re-analyse"
+    },
+    {
+      "file": "daejun.wav",
+      "title": "Dark-eyed Junco",
+      "credit": "XC113826 by Eric DeFonso, xeno-canto.org, CC BY-NC-SA/3.0",
+      "note": "Held-out recording (not used to build the library)"
+    },
+    {
+      "file": "norcar.wav",
+      "title": "Northern Cardinal",
+      "credit": "XC809789 by Scott Crabtree, xeno-canto.org, CC BY-NC-SA/4.0",
+      "note": "Held-out recording (not used to build the library)"
+    },
+    {
+      "file": "blujay.wav",
+      "title": "Blue Jay",
+      "credit": "XC385026 by Orlando Jarqu\u00edn G., xeno-canto.org, CC BY-NC-SA/4.0",
+      "note": "Held-out recording (not used to build the library)"
+    },
+    {
+      "file": "bird_plus_engine.wav",
+      "title": "Northern Cardinal + airplane noise",
+      "credit": "XC809789 by Scott Crabtree, xeno-canto.org, CC BY-NC-SA/4.0; ESC-50 (K. Piczak), Freesound clips, CC BY-NC 3.0",
+      "note": "Mixed at 0 dB SNR. Toggle 'cleaned audio' to see the noise gate"
+    },
+    {
+      "file": "rain.wav",
+      "title": "Rain only",
+      "credit": "ESC-50 (K. Piczak), Freesound clips, CC BY-NC 3.0",
+      "note": "No bird: should report the soundscape and no species"
+    },
+    {
+      "file": "crickets.wav",
+      "title": "Crickets only",
+      "credit": "ESC-50 (K. Piczak), Freesound clips, CC BY-NC 3.0",
+      "note": "No bird: should report the soundscape and no species"
+    }
+  ],
+  "enroll": {
+    "common": "American Robin",
+    "sci": "Turdus migratorius",
+    "files": [
+      "enroll_amerob_1.wav",
+      "enroll_amerob_2.wav",
+      "enroll_amerob_3.wav"
+    ],
+    "credits": [
+      "XC177384 by Jorge de Leon Cardozo and Susan Hochgraf, xeno-canto.org, CC BY-NC-SA/4.0",
+      "XC574489 by Richard E. Webster, xeno-canto.org, CC BY-NC-SA/4.0",
+      "XC313351 by Matt Wistrand, xeno-canto.org, CC BY-NC-SA/4.0"
+    ]
+  }
+}

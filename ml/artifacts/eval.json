@@ -1,0 +1,115 @@
+{
+  "novel_species": [
+    "amerob",
+    "comyel",
+    "easkin",
+    "herthr",
+    "houfin",
+    "kenwar",
+    "norfli",
+    "ovenbi1",
+    "woothr",
+    "yelwar"
+  ],
+  "seen_species": 93,
+  "closed_set": {
+    "n_test_windows": 2433,
+    "teacher": {
+      "top1": 0.9325935059597205,
+      "top3": 0.9864364981504316
+    },
+    "student": {
+      "top1": 0.5150020550760378,
+      "top3": 0.6551582408549116
+    }
+  },
+  "few_shot": {
+    "n_query_windows": 494,
+    "teacher_k1": {
+      "novel_top1": 0.6408906882591093,
+      "novel_top1_std": 0.052312956454131476,
+      "seen_top1_after": 0.9321002877106453
+    },
+    "teacher_k3": {
+      "novel_top1": 0.8315789473684211,
+      "novel_top1_std": 0.011408099436117708,
+      "seen_top1_after": 0.9315248664200576
+    },
+    "teacher_k5": {
+      "novel_top1": 0.8740890688259109,
+      "novel_top1_std": 0.009442837076672546,
+      "seen_top1_after": 0.9307850390464448
+    },
+    "student_k1": {
+      "novel_top1": 0.04412955465587044,
+      "novel_top1_std": 0.019891689872936432,
+      "seen_top1_after": 0.5140978216194
+    },
+    "student_k3": {
+      "novel_top1": 0.09433198380566803,
+      "novel_top1_std": 0.02875919131202922,
+      "seen_top1_after": 0.510891903000411
+    },
+    "student_k5": {
+      "novel_top1": 0.1311740890688259,
+      "novel_top1_std": 0.007829586884944825,
+      "seen_top1_after": 0.5066995478832717
+    }
+  },
+  "open_set": {
+    "teacher": {
+      "threshold": 0.38792139291763306,
+      "auroc_vs_nonbird": 0.954342688396862,
+      "auroc_vs_unenrolled_species": 0.942938775374365,
+      "known_bird_accept_rate": 0.8265515824085491,
+      "nonbird_reject_rate": 0.9565217391304348,
+      "unenrolled_species_reject_rate": 0.9433198380566802
+    },
+    "student": {
+      "threshold": 0.7474997043609619,
+      "auroc_vs_nonbird": 0.927570297003163,
+      "auroc_vs_unenrolled_species": 0.649488061422645,
+      "known_bird_accept_rate": 0.8068228524455405,
+      "nonbird_reject_rate": 0.9030797101449275,
+      "unenrolled_species_reject_rate": 0.3016194331983806
+    }
+  },
+  "noise": {
+    "n": 300,
+    "clean": {
+      "teacher": 0.9533333333333334,
+      "student_int8": 0.5466666666666666,
+      "student_fp32_gate_on": 0.5866666666666667,
+      "student_fp32_gate_off": 0.59
+    },
+    "snr_10dB": {
+      "teacher": 0.9266666666666666,
+      "student_int8": 0.51,
+      "student_fp32_gate_on": 0.5966666666666667,
+      "student_fp32_gate_off": 0.5866666666666667
+    },
+    "snr_0dB": {
+      "teacher": 0.92,
+      "student_int8": 0.42333333333333334,
+      "student_fp32_gate_on": 0.55,
+      "student_fp32_gate_off": 0.5266666666666666
+    }
+  },
+  "soundscape_auroc": {
+    "bird": 0.9332673953157862,
+    "anthro": 0.5260134548611111,
+    "geo": 0.7226173172757475,
+    "bio": 0.6633675388558201
+  },
+  "efficiency": {
+    "params": 3129504,
+    "fp32_mb": 13.656976,
+    "int8_mb": 4.382574,
+    "cos_torch_vs_fp32": 1.0,
+    "cos_fp32_vs_int8": 0.9480018019676208,
+    "soundscape_max_abs_diff": 0.8540628552436829,
+    "latency_ms_fp32_1thread": 5.693197149957996,
+    "latency_ms_int8_1thread": 5.257462900044629,
+    "latency_ms_int8_4threads": 2.2529410998686217
+  }
+}

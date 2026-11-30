@@ -1,0 +1,21 @@
+# Python 3.12. Versions pinned to a combination that works on Intel macOS:
+# tensorflow 2.16 needs numpy<2 and ml_dtypes 0.3, which in turn needs onnx 1.16.
+numpy<2
+torch==2.2.2
+tensorflow==2.16.2
+birdnet==1.6.0
+onnx==1.16.2
+onnxruntime==1.23.2
+pandas
+pyarrow<18
+scipy
+scikit-learn
+soundfile
+requests
+tqdm
+pillow
+# review server
+fastapi
+uvicorn[standard]
+httpx
+pytest

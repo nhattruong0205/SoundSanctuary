@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SoundSanctuary · Review queue</title>
+<style>
+  :root { --forest:#1f3a33; --accent:#e8892b; --bg:#f5f3ec; --line:#e3e0d6; --muted:#66716d; font-family: system-ui, sans-serif; }
+  body { margin:0; background:var(--bg); color:#1d2422; }
+  header { background:var(--forest); color:#fff; padding:1rem 1.25rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:1.1rem; margin:0; flex:1; }
+  main { max-width:860px; margin:0 auto; padding:1rem; display:grid; gap:1rem; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:1rem 1.1rem; display:grid; gap:.5rem; }
+  .muted { color:var(--muted); font-size:.85rem; }
+  .row { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; }
+  img { max-width:220px; border-radius:10px; }
+  audio { width:100%; }
+  button, input, select { font:inherit; border-radius:999px; border:1px solid var(--line); padding:.45rem .9rem; }
+  button.approve { background:var(--accent); border-color:var(--accent); font-weight:700; }
+  button.reject { background:#fff; color:#b3362b; }
+  input.note { flex:1; border-radius:10px; min-width:200px; }
+  .tabs button.active { background:var(--accent); border-color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>SoundSanctuary · Review queue</h1>
+  <input id="token" type="password" placeholder="Reviewer token" />
+  <span class="tabs row">
+    <button data-s="pending" class="active">Pending</button>
+    <button data-s="approved">Approved</button>
+    <button data-s="rejected">Rejected</button>
+  </span>
+</header>
+<main id="list"></main>
+<script>
+const $ = (s) => document.querySelector(s);
+const tokenIn = $("#token");
+tokenIn.value = localStorage.getItem("reviewToken") || "";
+tokenIn.onchange = () => { localStorage.setItem("reviewToken", tokenIn.value); load(); };
+let status = "pending";
+document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("active", x === b));
+  status = b.dataset.s; load();
+});
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+async function load() {
+  const list = $("#list");
+  list.replaceChildren(el("p", { className: "muted", textContent: "Loading…" }));
+  const r = await fetch(`/api/review/submissions?status=${status}`, { headers: { "X-Review-Token": tokenIn.value } });
+  if (!r.ok) { list.replaceChildren(el("p", { textContent: r.status === 401 ? "Enter the reviewer token." : `Error ${r.status}` })); return; }
+  const items = await r.json();
+  if (!items.length) { list.replaceChildren(el("p", { className: "muted", textContent: `No ${status} submissions.` })); return; }
+  list.replaceChildren(...items.map(card));
+}
+
+function card(s) {
+  const t = encodeURIComponent(tokenIn.value);
+  const c = el("div", { className: "card" },
+    el("div", { className: "row" }, el("strong", { textContent: s.common }), el("em", { className: "muted", textContent: s.sci })),
+    el("div", { className: "muted", textContent: `${s.n_exemplars} call fingerprints · submitted ${new Date(s.created_at).toLocaleString()}` }),
+    el("div", { className: "muted", textContent: "Where/when: " + s.locations.map(([la, lo, d]) => `${la ?? "?"}, ${lo ?? "?"} on ${d}`).join("; ") }),
+  );
+  if (s.notes) c.append(el("p", { textContent: s.notes }));
+  if (s.has_photo) c.append(el("img", { src: `/api/review/photo/${s.id}?token=${t}`, alt: s.common }));
+  s.clips.forEach((id) => c.append(el("audio", { controls: true, preload: "none", src: `/api/review/clips/${encodeURIComponent(id)}?token=${t}` })));
+  if (s.review_note) c.append(el("p", { className: "muted", textContent: `Review note: ${s.review_note}` }));
+  const note = el("input", { className: "note", placeholder: "Note to the submitter (optional)" });
+  const act = (action) => async () => {
+    const r = await fetch(`/api/review/submissions/${s.id}`, {
+      method: "POST", headers: { "Content-Type": "application/json", "X-Review-Token": tokenIn.value },
+      body: JSON.stringify({ action, note: note.value }),
+    });
+    if (r.ok) load(); else alert(`Failed: ${r.status}`);
+  };
+  c.append(el("div", { className: "row" }, note,
+    el("button", { className: "approve", textContent: "Approve", onclick: act("approve") }),
+    el("button", { className: "reject", textContent: "Reject", onclick: act("reject") })));
+  return c;
+}
+load();
+</script>
+</body>
+</html>

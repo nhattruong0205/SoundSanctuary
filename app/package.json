@@ -1,0 +1,30 @@
+{
+  "name": "soundsanctuary",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "node scripts/copy-ort.mjs && tsc -p . && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "postinstall": "node scripts/copy-ort.mjs",
+    "dev:phone": "HTTPS=1 vite --host",
+    "preview:phone": "HTTPS=1 vite preview --host"
+  },
+  "dependencies": {
+    "onnxruntime-web": "^1.20.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-basic-ssl": "^1.2.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-plugin-pwa": "^0.21.2",
+    "vitest": "^2.1.9"
+  }
+}
